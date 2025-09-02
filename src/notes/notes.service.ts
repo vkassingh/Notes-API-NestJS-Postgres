@@ -5,6 +5,7 @@ import { Note } from './note.entity';
 import { CreateNoteDto } from './dto/create-note.dto';
 import { UpdateNoteDto } from './dto/update-note.dto';
 
+
 @Injectable()
 export class NotesService {
   constructor(
@@ -16,7 +17,7 @@ export class NotesService {
     return this.notesRepository.find();
   }
 
-  async findOne(id: number): Promise<Note> {
+  async findOne(id: number): Promise<Note | null> {
     return this.notesRepository.findOne({ where: { id } });
   }
 
@@ -25,7 +26,7 @@ export class NotesService {
     return this.notesRepository.save(newNote);
   }
 
-  async update(id: number, updateNoteDto: UpdateNoteDto): Promise<Note> {
+  async update(id: number, updateNoteDto: UpdateNoteDto): Promise<Note | null> {
     await this.notesRepository.update(id, updateNoteDto);
     return this.notesRepository.findOne({ where: { id } });
   }
